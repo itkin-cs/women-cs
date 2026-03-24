@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Women vs Men in CS & Tech — 50 Years</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #080e18; color: #e2e8f0; font-family: Georgia, serif; padding: 32px 20px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 24px; color: #f8fafc; margin-bottom: 8px; }
+  .sub { font-size: 13px; color: #64748b; line-height: 1.6; margin-bottom: 24px; }
+  .eyebrow { font-size: 10px; letter-spacing: 5px; color: #475569; font-family: monospace; text-transform: uppercase; margin-bottom: 8px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .pill { background: #0f1923; border-radius: 8px; padding: 10px 16px; flex: 1 1 130px; }
+  .pill-val { font-size: 22px; font-weight: 800; font-family: monospace; }
+  .pill-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+  .card { background: #0b1520; border: 1px solid #1e2d3d; border-radius: 14px; padding: 24px 20px; margin-bottom: 20px; }
+  .card-label { font-size: 11px; color: #475569; font-family: monospace; letter-spacing: 1px; margin-bottom: 16px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab { background: #0f1923; border: 1px solid #1e2d3d; border-radius: 8px; padding: 8px 18px; cursor: pointer; font-family: monospace; font-size: 12px; color: #64748b; transition: all 0.15s; }
+  .tab.active { background: #1e2d3d; color: #e2e8f0; border-color: #38bdf8; }
+  .eras { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .era { border-radius: 10px; padding: 14px 16px; }
+  .era-eyebrow { font-size: 10px; letter-spacing: 3px; font-family: monospace; margin-bottom: 4px; }
+  .era-title { font-weight: 700; color: #f1f5f9; margin-bottom: 6px; font-size: 15px; }
+  .era-desc { font-size: 12px; color: #64748b; line-height: 1.6; }
+  .src { font-size: 11px; color: #334155; font-family: monospace; text-align: center; margin-top: 8px; }
+  .legend-note { font-size: 12px; color: #475569; font-family: monospace; margin-top: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">United States · 1974–2024 · 50-Year Analysis</div>
+  <h1>Women vs. Men in CS &amp; Tech: <span style="color:#38bdf8">50 Years of Divergence</span></h1>
+  <p class="sub">Each view shows women (solid line) vs. men (dashed line) as a share of that category. The closer the two lines get to 50%, the more equal the field. <strong style="color:#e2e8f0">Higher is better for women's lines.</strong></p>
+
+  <div class="pills">
+    <div class="pill" style="border-left:3px solid #f59e0b"><div class="pill-val" style="color:#f59e0b">37%</div><div class="pill-sub">Women's CS degree peak (1984)</div></div>
+    <div class="pill" style="border-left:3px solid #f87171"><div class="pill-val" style="color:#f87171">22%</div><div class="pill-sub">Women's CS degrees today</div></div>
+    <div class="pill" style="border-left:3px solid #34d399"><div class="pill-val" style="color:#34d399">47%</div><div class="pill-sub">Women's share of all US jobs</div></div>
+    <div class="pill" style="border-left:3px solid #818cf8"><div class="pill-val" style="color:#818cf8">78%</div><div class="pill-sub">Men's share of tech workforce today</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" id="tab-cs" onclick="showChart('cs', this)">CS Degrees</div>
+    <div class="tab" id="tab-tech" onclick="showChart('tech', this)">Tech Workforce</div>
+    <div class="tab" id="tab-all" onclick="showChart('all', this)">All Jobs</div>
+    <div class="tab" id="tab-combined" onclick="showChart('combined', this)">All Together</div>
+  </div>
+
+  <div class="card">
+    <div class="card-label" id="chartLabel">WOMEN vs. MEN — CS DEGREES (% of all CS graduates)</div>
+    <canvas id="mainChart" height="320"></canvas>
+    <div class="legend-note">— Solid line = Women &nbsp;&nbsp;· · · Dashed line = Men &nbsp;&nbsp;| Lines sum to ~100% &nbsp;&nbsp;| 50% line = full equality</div>
+  </div>
+
+  <div class="eras">
+    <div class="era" style="background:#0b1520;border:1px solid #34d39933;border-top:2px solid #34d399">
+      <div class="era-eyebrow" style="color:#34d399">1974–1984</div>
+      <div class="era-title">The Rise</div>
+      <div class="era-desc">Women's CS degrees climbed from ~14% to 37% — the two lines were converging fast toward equality.</div>
+    </div>
+    <div class="era" style="background:#0b1520;border:1px solid #f8717133;border-top:2px solid #f87171">
+      <div class="era-eyebrow" style="color:#f87171">1984–2011</div>
+      <div class="era-title">The Collapse</div>
+      <div class="era-desc">PCs marketed to boys and a chilly classroom culture sent women's CS share plummeting — the lines diverged sharply.</div>
+    </div>
+    <div class="era" style="background:#0b1520;border:1px solid #818cf833;border-top:2px solid #818cf8">
+      <div class="era-eyebrow" style="color:#818cf8">2012–2024</div>
+      <div class="era-title">Slow Recovery</div>
+      <div class="era-desc">Girls Who Code and diversity initiatives nudged women back to ~22% — but parity remains a distant goal.</div>
+    </div>
+  </div>
+
+  <div class="src">Sources: NSF · NCES · BLS · NCWIT · CompTIA · Deloitte · 2024</div>
+</div>
+
+<script>
+const years = [1974,1976,1978,1980,1982,1984,1986,1988,1990,1992,1994,1996,1998,2000,2002,2004,2006,2008,2010,2012,2014,2016,2018,2020,2022,2024];
+
+const wCS   = [16,20,25,30,34,37,35,32,30,29,28,27,27,26,24,22,20,18,18,18,18,19,20,21,22,22];
+const wTech = [23,25,27,30,33,36,35,34,33,34,33,31,30,28,27,26,25,25,25,25,25,25,26,26,27,27];
+const wAll  = [39,40,41,42,43,44,45,45,45,46,46,46,46,47,47,47,47,47,47,47,47,47,47,47,47,47];
+const mCS   = wCS.map(v => 100 - v);
+const mTech = wTech.map(v => 100 - v);
+const mAll  = wAll.map(v => 100 - v);
+
+const gridColor = '#1a2a3a';
+const tickColor = '#475569';
+
+const annotationPlugin = {
+  id: 'annotations',
+  afterDraw(chart) {
+    const { ctx, scales: { x, y } } = chart;
+    // 50% equality line
+    const y50 = y.getPixelForValue(50);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([2, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x.left, y50);
+    ctx.lineTo(x.right, y50);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.font = '10px monospace';
+    ctx.fillText('50% = equality', x.right - 88, y50 - 5);
+    ctx.restore();
+
+    // Event lines
+    const events = [
+      { xv: 1984, color: '#f59e0b', label: "Women's peak '84" },
+      { xv: 2000, color: '#818cf8', label: 'Dot-com bust' },
+      { xv: 2012, color: '#34d399', label: 'Girls Who Code' },
+    ];
+    events.forEach(({ xv, color, label }) => {
+      const xp = x.getPixelForValue(xv);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xp, y.top);
+      ctx.lineTo(xp, y.bottom);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.font = '9px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(label, xp + 3, y.top + 13);
+      ctx.restore();
+    });
+  }
+};
+
+function solidDs(label, data, color) {
+  return { label, data, borderColor: color, backgroundColor: 'transparent', borderWidth: 3, borderDash: [], pointRadius: 0, pointHoverRadius: 6, tension: 0.3 };
+}
+function dashedDs(label, data, color) {
+  return { label, data, borderColor: color, backgroundColor: 'transparent', borderWidth: 2, borderDash: [7, 4], pointRadius: 0, pointHoverRadius: 5, tension: 0.3 };
+}
+
+const chartDefs = {
+  cs: {
+    label: 'WOMEN vs. MEN — CS DEGREES (% of all CS graduates)',
+    datasets: [solidDs('Women — CS Degrees', wCS, '#f59e0b'), dashedDs('Men — CS Degrees', mCS, '#f59e0b')],
+    yTitle: '% of CS graduates'
+  },
+  tech: {
+    label: 'WOMEN vs. MEN — TECH WORKFORCE (% of tech workers)',
+    datasets: [solidDs('Women — Tech Workforce', wTech, '#38bdf8'), dashedDs('Men — Tech Workforce', mTech, '#38bdf8')],
+    yTitle: '% of tech workers'
+  },
+  all: {
+    label: 'WOMEN vs. MEN — ALL US JOBS (% of total workforce)',
+    datasets: [solidDs('Women — All Jobs', wAll, '#34d399'), dashedDs('Men — All Jobs', mAll, '#34d399')],
+    yTitle: '% of all workers'
+  },
+  combined: {
+    label: 'ALL TRACKS — WOMEN (solid) vs. MEN (dashed)',
+    datasets: [
+      solidDs('Women — All Jobs', wAll, '#34d399'), dashedDs('Men — All Jobs', mAll, '#34d399'),
+      solidDs('Women — Tech Workforce', wTech, '#38bdf8'), dashedDs('Men — Tech Workforce', mTech, '#38bdf8'),
+      solidDs('Women — CS Degrees', wCS, '#f59e0b'), dashedDs('Men — CS Degrees', mCS, '#f59e0b'),
+    ],
+    yTitle: '% of category'
+  }
+};
+
+let chart = null;
+
+function buildChart(key) {
+  const def = chartDefs[key];
+  document.getElementById('chartLabel').textContent = def.label;
+  if (chart) chart.destroy();
+  const ctx = document.getElementById('mainChart').getContext('2d');
+  chart = new Chart(ctx, {
+    type: 'line',
+    data: { labels: years, datasets: def.datasets },
+    options: {
+      responsive: true,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          labels: { color: '#94a3b8', font: { family: 'monospace', size: 12 }, boxWidth: 28, padding: 18, usePointStyle: false }
+        },
+        tooltip: {
+          backgroundColor: '#0f1923', borderColor: '#2a3a4a', borderWidth: 1,
+          titleColor: '#94a3b8', titleFont: { family: 'monospace' },
+          bodyColor: '#e2e8f0', bodyFont: { size: 13 },
+          callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}%` }
+        }
+      },
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: tickColor, font: { family: 'monospace', size: 11 } } },
+        y: {
+          min: 0, max: 100,
+          grid: { color: gridColor },
+          ticks: { color: tickColor, callback: v => v + '%', stepSize: 10 },
+          title: { display: true, text: def.yTitle, color: '#475569', font: { family: 'monospace', size: 11 } }
+        }
+      }
+    },
+    plugins: [annotationPlugin]
+  });
+}
+
+function showChart(key, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  buildChart(key);
+}
+
+buildChart('cs');
+</script>
+</body>
+</html>
